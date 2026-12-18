@@ -1,10 +1,26 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ title }} · Взлёт</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/script.js"></script>
 </head>
-<body>
-
+<body data-role="{{ user.role if user else '' }}">
+<header>
+  <a href="/" class="logo"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path fill="#6946ef" d="M2 22 34 2Q40 0 38 7L27 38 17 26 31 10 13 23 9 33Z"/></svg>Взлёт</a>
+  <nav><a href="/" {% if request.url.path=='/' %}aria-current="page"{% endif %}>Главная</a>
+    <a href="/catalog" {% if request.url.path.startswith('/catalog') %}aria-current="page"{% endif %}>Каталог</a>
+    {% if user %}<a href="{{ '/manage' if user.role=='admin' else '/account' }}">{{ 'Управление' if user.role=='admin' else 'Мои курсы' }}</a>{% endif %}
+  </nav>
+  <div class="row">{% if user %}<button data-action="logout" class="soft">Выйти</button>
+  {% else %}<a href="/login">Войти</a><a class="btn" href="/register">Регистрация</a>{% endif %}</div>
+</header>
+<main>
+  <div id="message" role="status" hidden></div>
+  {% block content %}{% endblock %}
+</main>
+<footer>Взлёт · Онлайн-школа подготовки к ЕГЭ и ОГЭ</footer>
 </body>
 </html>
