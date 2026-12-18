@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Управление школой</h2>
+<div class="row filters">
+  {% for view,label in [('courses','Курсы'),('students','Ученики'),('enrollments','Записи'),('import','Импорт CSV')] %}
+  <button data-view="{{ view }}">{{ label }}</button>
+  {% endfor %}
+</div>
+<div id="admin"></div>
+{% endblock %}

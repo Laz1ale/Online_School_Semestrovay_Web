@@ -1,10 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
-
-</body>
-</html>
+{% extends "base.html" %}
+{% block content %}
+<form id="auth" class="panel auth" action="/auth/{% block endpoint %}login{% endblock %}" method="post">
+  <h2>{{ title }}</h2>
+  {% block fields %}{% endblock %}
+  <label>Логин<input name="login" autocomplete="username" minlength="4" maxlength="30" required></label>
+  <label>Пароль<input name="password" type="password" autocomplete="{{ 'new-password' if request.url.path=='/register' else 'current-password' }}" minlength="8" maxlength="128" placeholder="Минимум 8 символов" required></label>
+  {% block buttons %}<button>Войти</button><a href="/register">Создать аккаунт</a>{% endblock %}
+</form>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel profile"><h2>{{ user.name }}</h2>{{ user.class_num }} класс · Логин — {{ user.login }}</section>
+<div class="section"><h2>Мои курсы</h2><a href="/catalog">Выбрать курс →</a></div>
+<div id="mine" class="grid"></div>
+<section id="lessons"></section>
+{% endblock %}

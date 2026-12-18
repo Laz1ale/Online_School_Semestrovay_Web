@@ -1,10 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
-
-</body>
-</html>
+{% extends "login.html" %}
+{% block endpoint %}register{% endblock %}
+{% block fields %}
+<label>Имя<input name="name" autocomplete="name" minlength="3" maxlength="100" required></label>
+<label>Класс<input name="class_num" type="number" min="1" max="11" required></label>
+{% endblock %}
+{% block buttons %}<button>Зарегистрироваться</button><a href="/login">Уже есть аккаунт</a>{% endblock %}
