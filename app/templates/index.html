@@ -18,4 +18,8 @@
   {% if catalog %}<input type="search" placeholder="Найти курс" aria-label="Найти курс">{% endif %}
 </div>
 <div class="grid" id="courses">Загружаем курсы…</div>
+{% if not catalog %}
+  {% include "reviews.html" %}
+  {% include "faq.html" %}
+{% endif %}
 {% endblock %}
