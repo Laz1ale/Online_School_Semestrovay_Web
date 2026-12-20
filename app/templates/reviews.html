@@ -2,7 +2,6 @@
 <article class="card review">
   <div class="section">
     <span class="rating" role="img" aria-label="Оценка {{ rating }} из 5">{{ '★' * rating }}{{ '☆' * (5 - rating) }}</span>
-    <span class="sample">Пример</span>
   </div>
   <p>{{ text }}</p>
   <div class="review-author">
@@ -14,7 +13,7 @@
 
 <section class="home-block" aria-labelledby="reviews-title">
   <h2 id="reviews-title">Отзывы наших учеников</h2>
-  <p>Демонстрационные примеры. Имена и истории вымышлены.</p>
+  <p class="review-note">Примеры отзывов</p>
   <div class="grid">
     {{ review('Алина', 'Математика · ОГЭ и ЕГЭ', 5,
       'В девятом классе я готовилась здесь к ОГЭ. Теперь разбираю профильную математику для ЕГЭ и иногда возвращаюсь к урокам по дробям, чтобы освежить базу.') }}
