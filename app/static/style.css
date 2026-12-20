@@ -59,7 +59,7 @@ header {
 .logo img {
   width: 136px;
   height: auto;
-  border-radius: 14px;
+  border-radius: 18px;
 }
 .logo:hover {
   transform: translateY(-2px);
@@ -402,7 +402,7 @@ footer {
   }
   .logo img {
     width: 108px;
-    border-radius: 11px;
+    border-radius: 14px;
   }
   header .btn {
     padding: 10px 12px;
@@ -460,7 +460,7 @@ footer {
 }
 
 .home-block {
-  margin-top: clamp(44px, 6vw, 80px);
+  margin-top: 96px;
 }
 .review {
   transition: transform 0.2s, border-color 0.2s;
@@ -475,12 +475,9 @@ footer {
   letter-spacing: 2px;
   color: #ee872d;
 }
-.sample {
-  font-size: 13px;
-  color: #573abc;
-  background: var(--pale);
-  padding: 4px 11px;
-  border-radius: 16px;
+.review-note {
+  font-size: 14px;
+  color: #635d78;
 }
 .review p {
   margin-top: 20px;
@@ -516,55 +513,151 @@ footer {
   color: #a34108;
   background: #ffe4ce;
 }
+.payments {
+  text-align: center;
+}
+.payments h2 {
+  text-wrap: balance;
+}
+.payments > p {
+  font-size: clamp(18px, 2vw, 26px);
+  margin: 14px 0 clamp(24px, 3.5vw, 48px);
+  color: #706982;
+  font-weight: 500;
+}
+.payments ul {
+  padding: 0;
+  margin: 0 0 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  text-align: left;
+}
+.payments li {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 28px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: white;
+}
+.payments svg {
+  flex: 0 0 64px;
+  width: 64px;
+}
+.payments h3 {
+  font-size: clamp(19px, 2vw, 24px);
+  margin: 0 0 7px;
+  letter-spacing: -0.03em;
+}
+.payments li p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+.payments small {
+  display: block;
+  color: #635d78;
+  font-size: 14px;
+}
+.faq {
+  background: white;
+  padding: clamp(20px, 3vw, 42px);
+  border-radius: 32px;
+  border: 1px solid var(--line);
+}
 .faq h2 {
-  margin-bottom: 26px;
+  font-size: clamp(38px, 5vw, 58px);
+  margin-bottom: clamp(24px, 3.5vw, 48px);
 }
 .faq details {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  margin-bottom: 10px;
-  padding-inline: clamp(16px, 3vw, 30px);
+  background: #f6f5fb;
+  padding-inline: clamp(18px, 2.5vw, 34px);
+  transition: background-color 0.25s;
+}
+.faq details:first-of-type {
+  border-radius: 24px 24px 0 0;
+}
+.faq details:last-of-type {
+  border-radius: 0 0 24px 24px;
+}
+.faq details + details {
+  margin-top: 2px;
+}
+.faq details:hover, .faq details[open] {
+  background: var(--pale);
 }
 .faq summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  padding-block: 18px;
+  gap: 16px;
+  padding-block: clamp(20px, 2.3vw, 32px);
   cursor: pointer;
-  font-size: clamp(16px, 1.6vw, 20px);
-  font-weight: 750;
-  transition: color 0.2s;
+  font-size: clamp(16px, 2vw, 24px);
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.faq summary:focus-visible {
+  outline-offset: -5px;
+  border-radius: 16px;
 }
 .faq summary::-webkit-details-marker {
   display: none;
 }
 .faq summary::after {
-  content: "+";
-  display: grid;
-  place-items: center;
-  flex: 0 0 34px;
-  height: 34px;
-  background: var(--pale);
-  color: var(--purple);
-  font: 24px/1 Arial, sans-serif;
+  content: "";
+  width: clamp(30px, 3.2vw, 42px);
+  aspect-ratio: 1;
+  flex: none;
   border-radius: 50%;
-  transition: transform 0.25s;
+  background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5 9 7 7 7-7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 56% no-repeat;
+  transition: transform 0.25s, background-color 0.25s;
 }
 .faq details[open] summary::after {
-  transform: rotate(45deg);
+  transform: rotate(180deg);
+  background-color: var(--purple);
 }
-.faq summary:hover,
-.faq details[open] summary,
 .faq a {
   color: var(--purple);
 }
 .faq p {
   margin: 0;
-  padding-bottom: 22px;
+  padding-bottom: 28px;
   max-width: 78ch;
   line-height: 1.7;
+  font-weight: 500;
+}
+@media (max-width: 960px) {
+  .payments li {
+    padding: 20px 16px;
+    gap: 14px;
+  }
+  .payments svg {
+    width: 50px;
+    flex-basis: 50px;
+  }
+}
+@media (max-width: 740px) {
+  .home-block {
+    margin-top: 52px;
+  }
+  .payments ul {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .payments li p, .faq p {
+    font-size: 14px;
+  }
+  .faq {
+    padding: 22px 12px 12px;
+    border-radius: 26px;
+  }
+  .faq h2 {
+    margin-left: 14px;
+  }
 }
 @supports (interpolate-size: allow-keywords) {
   .faq details::details-content {
@@ -590,7 +683,7 @@ footer {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .logo, .review, .faq summary, .faq summary::after, .faq details::details-content {
+  .logo, .review, .faq details, .faq summary::after, .faq details::details-content {
     transition: none;
   }
 }

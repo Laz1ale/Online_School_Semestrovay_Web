@@ -1,0 +1,63 @@
+{% macro method(title, description) %}
+  <li>
+    <svg viewBox="0 0 64 48" aria-hidden="true">{{ caller() }}</svg>
+    <div>
+      <h3>{{ title }}</h3>
+      <p>{{ description }}</p>
+    </div>
+  </li>
+{% endmacro %}
+
+<section class="home-block payments" aria-labelledby="payments-title">
+  <h2 id="payments-title">Выбирай удобный способ оплаты</h2>
+  <p>Сразу, частями или в рассрочку</p>
+  <ul>
+    {% call method('СБП', 'По QR-коду через приложение своего банка') %}
+      <path fill="#ff8b18" d="M29 2 49 14 39 20 29 14Z"/>
+      <path fill="#ed163a" d="M29 14H49L29 28Z"/>
+      <path fill="#774ab7" d="M14 11 34 24 14 37 14 26 18 24 14 22Z"/>
+      <path fill="#0b99da" d="M14 11 49 34H33L14 22Z"/>
+      <path fill="#68bb35" d="M29 31 39 37 29 46Z"/>
+      <path fill="#008652" d="M29 46 38 34H49Z"/>
+    {% endcall %}
+    {% call method('T-Pay', 'С подтверждением в приложении Т‑Банка') %}
+      <rect x="1" y="9" width="62" height="30" rx="15" fill="#22212a"/>
+      <path fill="#ffdd2d" d="M9 17H25V27L17 32 9 27Z"/>
+      <path d="M12 20H22M17 20V27" stroke="#22212a" stroke-width="2.5"/>
+      <text x="29" y="29" fill="white" font-size="13" font-weight="800">PAY</text>
+    {% endcall %}
+    {% call method('Банковская карта', 'По реквизитам дебетовой или кредитной карты') %}
+      <g transform="rotate(-10 30 30)">
+        <rect x="8" y="16" width="43" height="28" rx="4" fill="#507cff"/>
+        <path stroke="#283260" stroke-width="5" d="M8 24H51"/>
+      </g>
+      <g transform="rotate(13 34 19)">
+        <rect x="13" y="5" width="44" height="28" rx="4" fill="#22213a"/>
+        <rect x="18" y="14" width="8" height="6" rx="1" fill="#f3d9a1"/>
+        <path stroke="white" stroke-width="2" stroke-dasharray="6 3" d="M18 26H51"/>
+      </g>
+    {% endcall %}
+    {% call method('Яндекс Пэй', 'С карты, сохранённой в Яндекс ID') %}
+      <circle cx="13" cy="24" r="12" fill="#ff5135"/>
+      <text x="7" y="30" font-size="17" fill="white">Я</text>
+      <text x="27" y="30" font-size="17" font-weight="800" font-style="italic">Пэй</text>
+    {% endcall %}
+    {% call method('Рассрочка', 'Платежи по графику, согласованному с банком') %}
+      <rect x="9" y="7" width="36" height="33" rx="6" fill="#ffe090"/>
+      <path d="M9 17H45M19 4V11M35 4V11" stroke="#272038" stroke-width="3" stroke-linecap="round"/>
+      <path d="M16 24H30M16 31H24" stroke="white" stroke-width="4"/>
+      <circle cx="44" cy="32" r="13" fill="#18b578"/>
+      <path d="m37 32 5 5 9-10" fill="none" stroke="white" stroke-width="3"/>
+    {% endcall %}
+    {% call method('Яндекс Сплит', 'Часть суммы сразу, остальное — по графику') %}
+      <defs>
+        <linearGradient id="split" x2="0.3" y2="1">
+          <stop stop-color="#4afb6c"/><stop offset="1" stop-color="#008a45"/>
+        </linearGradient>
+      </defs>
+      <path d="M32 24 47 39Q54 33 37 19Z" fill="#ff654b"/>
+      <path d="M47 9A21 21 0 1 0 47 39Q34 34 30 25Z" fill="url(#split)"/>
+    {% endcall %}
+  </ul>
+  <small>Демонстрационный раздел. Оплата на сайте пока недоступна.</small>
+</section>
