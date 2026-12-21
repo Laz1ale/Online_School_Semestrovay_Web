@@ -7,6 +7,8 @@ from starlette.exceptions import HTTPException
 
 from app.exceptions import http_exception_handler
 from app.routers import auth, courses, students, admin
+from fastapi.staticfiles import StaticFiles
+from app.routers import pages
 
 load_dotenv()
 
@@ -28,8 +30,8 @@ app.include_router(auth.router)
 app.include_router(courses.router)
 app.include_router(students.router)
 app.include_router(admin.router)
+app.include_router(pages.router)
 
 
-@app.get("/")
-def index():
-    return {"message": "Online School"}
+
+app.mount("/static", StaticFiles(directory="app/static"), name="static")

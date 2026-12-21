@@ -36,7 +36,7 @@ def check_admin_rights(user: User = Depends(get_current_user)):
     if user.role !=  "admin":
         raise HTTPException(
             status_code=403,
-            datail = "Admin rights is not on."
+            detail = "Admin rights is not on."
         )
     return user
 
